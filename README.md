@@ -1,50 +1,150 @@
-# Welcome to your Expo app 👋
+# DevCompanion - Personal Productivity & Coding Companion 🚀
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A comprehensive React Native (Expo) app for tracking your coding journey, managing learning goals, and staying productive.
 
-## Get started
+## 🎯 Features
 
-1. Install dependencies
+- **Coding Tracker** - Track coding time, projects, and maintain streaks
+- **Learning Tracker** - Manage learning goals across multiple topics (DSA, DevOps, etc.)
+- **Reminders** - Schedule notifications for assignments, practice, and interviews
+- **Code Snippets** - Save and organize reusable code snippets
+- **Pomodoro Timer** - 25/5 minute focus/break sessions
+- **Dashboard** - Overview of daily progress, streaks, and upcoming tasks
+- **VS Code-like Sidebar** - Intuitive navigation with custom icons
+
+## 🛠 Tech Stack
+
+- React Native (Expo)
+- Firebase (Auth + Firestore + Cloud Messaging)
+- NativeWind (Tailwind CSS)
+- React Navigation (Drawer)
+- Zustand (State Management)
+- TypeScript
+
+## 📦 Installation
+
+1. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Set up Firebase** (Important!)
+
+   Follow the detailed guide in [`FIREBASE_SETUP.md`](./FIREBASE_SETUP.md)
+
+3. **Configure environment variables**
 
    ```bash
-   npx expo start
+   cp .env.example .env
+   # Then edit .env with your Firebase credentials
    ```
 
-In the output, you'll find options to open the app in a
+4. **Start the app**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+   ```bash
+   npm start
+   ```
+
+## 📱 Running the App
+
+In the output, you'll find options to open the app in:
+
+- **[Expo Go](https://expo.dev/go)** (recommended for testing)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+Commands:
 ```bash
-npm run reset-project
+npm start          # Start dev server
+npm run android    # Run on Android
+npm run ios        # Run on iOS
+npm run web        # Run on web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📚 Implementation Phases
 
-## Learn more
+This project is built in phases for easier development:
 
-To learn more about developing your project with Expo, look at the following resources:
+- ✅ **Phase 1:** Project Setup & Core Infrastructure ([Testing Guide](./PHASE1_TESTING.md))
+- 🔄 **Phase 2:** Navigation & Sidebar Setup (Next)
+- ⏳ **Phase 3:** Dashboard Screen
+- ⏳ **Phase 4:** Coding Tracker
+- ⏳ **Phase 5:** Learning Tracker
+- ⏳ **Phase 6:** Pomodoro Timer
+- ⏳ **Phase 7:** Reminders & Notifications
+- ⏳ **Phase 8:** Code Snippets
+- ⏳ **Phase 9:** Authentication
+- ⏳ **Phase 10:** Polish & Testing
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🧪 Testing
 
-## Join the community
+See [`PHASE1_TESTING.md`](./PHASE1_TESTING.md) for detailed testing instructions.
 
-Join our community of developers creating universal apps.
+## 📁 Project Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+aman/
+├── app/                    # Expo Router screens
+├── assets/                 # Images, fonts, icons
+├── components/             # Reusable React components
+├── config/
+│   └── firebase.ts        # Firebase configuration
+├── lib/
+│   ├── firebase-helpers.ts # Firestore CRUD operations
+│   └── notifications.ts    # Notification utilities
+├── types/
+│   └── firebase.ts        # TypeScript data models
+├── constants/             # Theme and constants
+├── hooks/                 # Custom React hooks
+└── store/                 # Zustand state management (to be created)
+```
+
+## 🔥 Firebase Collections
+
+The app uses the following Firestore collections:
+
+- `users` - User profiles and preferences
+- `coding_sessions` - Coding time tracking
+- `learning_topics` - Learning categories
+- `learning_tasks` - Daily learning goals
+- `reminders` - Scheduled reminders
+- `code_snippets` - Saved code snippets
+- `pomodoro_sessions` - Pomodoro timer sessions
+
+See [`types/firebase.ts`](./types/firebase.ts) for complete data models.
+
+## 🚨 Troubleshooting
+
+**App not loading?**
+```bash
+npm start -- --clear  # Clear cache and restart
+```
+
+**TypeScript errors?**
+```bash
+npx tsc --noEmit  # Check for type errors
+```
+
+**Firebase not connecting?**
+- Check `config/firebase.ts` configuration
+- Ensure Firestore is enabled in Firebase Console
+- Verify `.env` file has correct credentials
+
+See [`PHASE1_TESTING.md`](./PHASE1_TESTING.md) for more troubleshooting tips.
+
+## 📖 Documentation
+
+- [Firebase Setup Guide](./FIREBASE_SETUP.md)
+- [Phase 1 Testing Guide](./PHASE1_TESTING.md)
+
+## 🎓 Learn More
+
+- [Expo Documentation](https://docs.expo.dev/)
+- [Firebase Documentation](https://firebase.google.com/docs)
+- [NativeWind Documentation](https://www.nativewind.dev/)
+- [React Navigation](https://reactnavigation.org/)
+
+## 📝 License
+
+This project is for personal use and learning purposes.
